@@ -300,7 +300,7 @@ function parseStackEntry(s: any): TupleItem {
         case "tvm.stackEntryNumber":
             return { type: 'int', value: BigInt(s.number.number) };
         case "tvm.stackEntryCell":
-            return { type: 'cell', cell: Cell.fromBase64(s.cell) };
+            return { type: 'cell', cell: Cell.fromBase64(s.cell.bytes) };
         case 'tvm.stackEntryTuple':
             return { type: 'tuple', items: s.tuple.elements.map(parseStackEntry) };
         default:
